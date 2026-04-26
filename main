@@ -1,0 +1,26 @@
+def manual_trade(first_bid, second_bid):
+    total_profit = 0
+    mean = 870 #change this number to test out different second bid average of all players
+    count = 0
+    for i in range(670,921,5):
+        count +=1
+        if first_bid>i:
+            total_profit = total_profit + 920-first_bid
+        elif second_bid>i:
+            if second_bid>mean:
+                total_profit = total_profit + 920 - second_bid
+            else:
+                total_profit =  total_profit + (920-second_bid)*(((920-mean)/(920-second_bid))**3)     
+    return total_profit
+def brute_force():
+    bids = list(range(670,921,1))
+    max_profit = 0
+    for b1 in bids:
+        for b2 in bids:
+            if b1<b2:
+                profit = manual_trade(b1,b2)
+                if profit > max_profit:
+                    max_profit=profit
+                    best_pair = (b1,b2)
+    return max_profit, best_pair
+print(brute_force())
